@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
-  <link rel="preload" as="image" href="/assets/yfa-loader-transmission.webp?v=20260910-mobile-1">
   <script defer src="/mothership-maintenance.js?v=20261113-slow-settings"></script>
   <title>YourFavAlien | Official Website</title>
   <link rel="canonical" href="https://yourfavalien.com/">
@@ -22,21 +21,20 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"YourFavAlien","alternateName":"Your Fav Alien","url":"https://yourfavalien.com/"}</script>
   <link rel="icon" type="image/png" href="assets/favicon.png?v=20261027-chrome">
   <link rel="stylesheet" href="redesign-experience.css?v=20261109-intro-fullscreen">
-  <link rel="stylesheet" href="/chrome-intro.css?v=20261122">
+  <link rel="stylesheet" href="/yfa-type-intro.css">
+  <link rel="preload" as="image" href="/assets/yfa-intro-your.svg">
+  <link rel="preload" as="image" href="/assets/yfa-intro-favorite.svg">
+  <link rel="preload" as="image" href="/assets/yfa-intro-alien.svg">
   <script defer src="redesign-experience.js?v=20261114-clean-urls"></script>
   <script defer src="redesign-page-shell.js?v=20261114-clean-urls"></script>
   <script defer src="/privacy-choices.js?v=20261113-dismiss"></script>
 </head>
 <body>
-  <dialog class="yfa-chrome-intro" data-chrome-intro aria-label="YourFavAlien introduction">
-    <div class="yfa-chrome-intro__light" aria-hidden="true"></div>
-    <div class="yfa-chrome-intro__orbit" aria-hidden="true"></div>
-    <canvas class="yfa-chrome-intro__head" aria-hidden="true"></canvas>
-    <img class="yfa-chrome-intro__logo" data-logo-src="/assets/01_Primary_Chrome_Wordmark_Clean.png" alt="" aria-hidden="true">
-    <p class="yfa-chrome-intro__hint" aria-hidden="true"><span>Scroll to enter</span><span>Swipe to enter</span></p>
-    <button class="yfa-chrome-intro__skip" type="button">Skip intro</button>
+  <dialog class="yfa-type-intro" aria-label="YourFavAlien introduction">
+    <div id="curtain" hidden aria-hidden="true"><div id="word" hidden></div></div>
+    <img id="chrome" src="/assets/01_Primary_Chrome_Wordmark_Clean.png" alt="">
   </dialog>
-  <script src="/chrome-intro.js?v=20261122-release"></script>
+  <script defer src="/yfa-type-intro.js"></script>
   <header class="yfa-header" data-header>
     <nav class="yfa-nav" aria-label="Primary navigation">
       <a class="yfa-nav__left" href="/socials">Socials</a>

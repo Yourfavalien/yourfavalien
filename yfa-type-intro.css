@@ -1,0 +1,10 @@
+.yfa-type-intro{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
+.yfa-type-intro::backdrop{background:transparent}
+#curtain{position:absolute;inset:0;display:grid;place-items:center;background:#000;touch-action:none}
+#chrome{position:absolute;display:block;visibility:hidden;max-width:none;object-fit:contain;pointer-events:none}
+#word{height:min(90dvh,67vw);width:var(--wide);background:#fff;mask:var(--shape) center/100% 100% no-repeat}
+.yfa-type-intro [hidden]{display:none}
+body.is-yfa-type-playing{overflow:hidden}
+.is-yfa-type-playing .yfa-header .yfa-brand img{visibility:hidden}
+.is-yfa-type-playing .yfa-header .yfa-nav__left,.is-yfa-type-playing .yfa-header .yfa-nav__right{opacity:var(--yfa-type-reveal,0)}
+@media(max-width:700px){#word{width:var(--narrow)}}
