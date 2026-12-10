@@ -139,17 +139,16 @@ html[data-contact-studio] .studio-email a{display:inline-flex;align-items:center
 }
 
 /* ---------- Socials ---------- */
-html[data-yfa-theme-page="socials"],
-html[data-yfa-theme-page="socials"] body{background:#000!important;color:var(--yfa-ink)!important;font-family:var(--yfa-sans)!important}
-html[data-yfa-theme-page="socials"] body{
-  /* the Mothership "page background" colour lives on as a glow under the photo */
-  background:
-    radial-gradient(60% 38% at 50% 64vh,color-mix(in srgb,var(--sage,#555) 30%,transparent),transparent 72%),
-    #000!important;
+html[data-yfa-theme-page="socials"]{
+  /* --sage is the Mothership "page background" colour, picked to match each hero photo.
+     --yfa-social-deep is that colour sunk toward black: the frosted, expensive fade. */
+  --yfa-social-deep:color-mix(in srgb,var(--sage,#a25970) 62%,#000);
 }
+html[data-yfa-theme-page="socials"],
+html[data-yfa-theme-page="socials"] body{background:var(--sage,#a25970)!important;color:var(--yfa-ink)!important;font-family:var(--yfa-sans)!important}
 html[data-yfa-theme-page="socials"] .hero-photo{height:min(82vh,860px)}
 html[data-yfa-theme-page="socials"] .hero-photo img{filter:contrast(1.04) saturate(.92)}
-html[data-yfa-theme-page="socials"] .hero-photo::after{height:62%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72) 58%,#000)}
+html[data-yfa-theme-page="socials"] .hero-photo::after{height:62%;background:linear-gradient(180deg,rgba(0,0,0,0),color-mix(in srgb,var(--yfa-social-deep) 80%,transparent) 58%,var(--yfa-social-deep))}
 html[data-yfa-theme-page="socials"] .hero-handle{bottom:clamp(30px,6vh,64px)}
 html[data-yfa-theme-page="socials"] .hero-handle h1{
   font:400 clamp(40px,7vw,96px)/1 var(--yfa-serif);letter-spacing:.005em;text-shadow:none;
@@ -161,7 +160,7 @@ html[data-yfa-theme-page="socials"] .hero-handle p{
 }
 html[data-yfa-theme-page="socials"] .hero-handle p a{color:var(--yfa-ink);text-underline-offset:4px;text-decoration-thickness:1px;display:inline-block;padding:6px 0}
 
-html[data-yfa-theme-page="socials"] .links-section{background:transparent!important;padding:18px 20px 96px}
+html[data-yfa-theme-page="socials"] .links-section{background:linear-gradient(180deg,var(--yfa-social-deep) 0,var(--sage,#a25970) min(70vh,620px))!important;padding:18px 20px 96px}
 html[data-yfa-theme-page="socials"] .links-inner{max-width:620px;gap:14px}
 
 /* the three quick buttons */
