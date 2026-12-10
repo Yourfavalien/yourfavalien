@@ -113,7 +113,7 @@
   const sendButton = createElement('button', 'xilo-send', '➤');
   sendButton.type = 'submit';
   sendButton.setAttribute('aria-label', 'Send message');
-  const disclaimer = createElement('p', 'xilo-disclaimer', 'Messages and the current page URL are sent to Your Fav Alien to provide replies. Xilo is AI and may make mistakes.');
+  const disclaimer = createElement('p', 'xilo-disclaimer', 'Messages and the current page URL are sent to YourFavAlien to provide replies. Xilo is AI and may make mistakes.');
   form.append(input, sendButton, disclaimer);
 
   panel.append(header, messages, form);

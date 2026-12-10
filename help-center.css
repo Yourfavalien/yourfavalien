@@ -8,3 +8,60 @@
 
 /* Black chrome preserves the source shading and improves legibility on white. */
 .support-logo[src*="06_YFA_Chrome_Monogram_Clean.png"]{filter:brightness(.32) contrast(1.2) drop-shadow(0 0 .6px rgba(0,0,0,.95))}
+
+/* ===== Black chrome pass (2026-12-10): one look with the main site ===== */
+@font-face{font-family:YFAInter;src:url('/assets/inter-light.ttf') format('truetype');font-display:swap;font-weight:300}
+@font-face{font-family:YFABodoni;src:url('/assets/bodoni-moda-regular.ttf') format('truetype');font-display:swap}
+:root{--ink:#f1efed!important;--muted:rgba(241,239,237,.62)!important;--blue:#ecebef!important;--line:rgba(255,255,255,.12)!important;--soft:#0a0a0b!important;--heroLabel:rgba(255,255,255,.72)!important;--heroTitle:#fff!important;--heroCopy:rgba(255,255,255,.78)!important;--heroLinks:rgba(255,255,255,.78)!important;--hc-chrome:linear-gradient(176deg,#fff 0%,#e6e6ea 26%,#8e8e96 47%,#f6f6f8 59%,#aeaeb6 78%,#ececf0 100%);--hc-serif:YFABodoni,'Bodoni Moda',Didot,serif;--hc-sans:YFAInter,'Helvetica Neue',Arial,sans-serif;color-scheme:dark}
+html,body{background:#000!important}
+body,body p,body li,body a,body input,body select,body textarea,body button,body small,body b,body em,body label,body span{font-family:var(--hc-sans)!important}
+body{color:var(--ink);font-weight:300}
+b,strong,h3,.field label,.nav a,.label,.arrow{font-weight:400!important}
+.shell{background:linear-gradient(90deg,transparent calc(25% - .5px),rgba(255,255,255,.035) 25%,transparent calc(25% + .5px),transparent calc(75% - .5px),rgba(255,255,255,.035) 75%,transparent calc(75% + .5px))}
+.header{background:rgba(0,0,0,.82)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.brand{font-weight:400!important;letter-spacing:.14em;text-transform:uppercase;font-size:11px!important}
+.support-logo[src*="06_YFA_Chrome_Monogram_Clean.png"]{filter:drop-shadow(0 0 8px rgba(255,255,255,.18))!important}
+.nav a{letter-spacing:.24em!important;color:var(--muted)}.nav a:hover{color:#fff!important}
+.nav .talk,.submit,.option-button{border-radius:999px!important;background:linear-gradient(180deg,#fff,#d9d9de)!important;color:#000!important;letter-spacing:.24em!important;box-shadow:inset 0 -1px 0 rgba(0,0,0,.25);transition:transform .2s,box-shadow .3s}
+.nav .talk:hover,.submit:hover,.option-button:hover{color:#000!important;transform:translateY(-1px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.25),0 10px 28px rgba(255,255,255,.14)}
+.nav .talk:active,.submit:active,.option-button:active{transform:translateY(1px)}
+h1,h2,.letter{font-family:var(--hc-serif)!important;font-weight:400!important;letter-spacing:0!important}
+.hero h1,.page-head h1,.article-body h1,.contact-hero h1,.privacy-head h1,.section-head h2,.contact-copy h2,.letter{background:var(--hc-chrome);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+.hero h1{font-size:clamp(52px,7vw,96px)!important}
+.hero{border-bottom-color:var(--line)}
+.hero.has-support-background{background-color:#111!important;background-blend-mode:luminosity}
+.hero.has-support-background::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(70% 90% at 50% 45%,rgba(0,0,0,.35),rgba(0,0,0,.82));pointer-events:none}
+.hero.has-support-background .container{z-index:1}
+.label{letter-spacing:.32em!important;color:var(--muted)}
+.search{background:rgba(0,0,0,.6)!important;color:#fff;border:1px solid rgba(255,255,255,.34)!important;border-radius:999px!important;box-shadow:none!important;backdrop-filter:blur(10px)}
+.search::placeholder{color:rgba(255,255,255,.55)}
+.search:focus{border-color:#fff!important;box-shadow:0 0 0 4px rgba(255,255,255,.1)!important}
+.search-icon{color:#fff!important}
+.results{background:#0a0a0b!important;border-color:var(--line)!important;border-radius:16px;overflow:hidden}
+.result:hover{background:#151517!important}
+.category{background:transparent!important;transition:background .3s,box-shadow .3s}
+.category:hover{background:#0a0a0b!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)!important}
+.category h3{font-size:18px;letter-spacing:.02em}
+.arrow{letter-spacing:.2em;color:#fff!important}
+.contact{background:#000!important}
+.contact-card,.contact-option,.ticket-strip,.note{background:#0a0a0b!important;border-color:var(--line)!important}
+.note{border-left:2px solid #d9d9de!important}
+.field input,.field select,.field textarea{background:#000!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.1)!important}
+.article-body p,.article-body li,.privacy-body p{color:rgba(241,239,237,.74)!important}
+.crumbs a,.back,.ticket-strip a,.privacy-body a,.side a:hover,.privacy-side a:hover,.popular a:hover,.article-link:hover h2{color:#fff!important}
+.article-link small,.article-link span,.page-head .letter{color:rgba(255,255,255,.8)!important}
+.option-icon{color:#fff!important}
+.support-menu-toggle{background:#000!important}
+@media(max-width:800px){.header .nav{background:#0a0a0b!important;box-shadow:0 18px 40px rgba(0,0,0,.6)!important}}
+.search-icon{z-index:2}
+/* status page, dark */
+.status-head h1{background:var(--hc-chrome);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+.refresh-status{border:0!important;border-radius:999px!important;background:linear-gradient(180deg,#fff,#d9d9de)!important;color:#000!important;letter-spacing:.22em;text-transform:uppercase;padding:14px 22px!important}
+.overall{border-radius:14px;background:#0a0a0b!important;border-color:var(--line)!important;font-weight:400!important}
+.overall:not(.checking){color:#7fe0a0!important;border-color:rgba(127,224,160,.35)!important}
+.overall.maintenance,.overall.degraded{color:#f1d27a!important;border-color:rgba(241,210,122,.35)!important}
+.overall.outage{color:#ff8a8a!important;border-color:rgba(255,138,138,.35)!important}
+.overall.checking{color:var(--muted)!important}
+.state{font-weight:400!important;color:#7fe0a0}.state.maintenance,.state.degraded{color:#f1d27a}.state.outage{color:#ff8a8a}.state.checking{color:var(--muted)}
+.system b{font-weight:400}

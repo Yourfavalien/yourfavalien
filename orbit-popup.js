@@ -18,7 +18,7 @@
             <img class="yfa-orbit-ufo" src="/assets/06_YFA_Chrome_Monogram_Clean.png" alt="YourFavAlien" style="aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 .6px rgba(0,0,0,.95))" decoding="async">
             <div class="yfa-orbit-step is-active" data-yfa-orbit-step="offer">
               <h2 class="yfa-orbit-title" id="yfa-orbit-title">Join the Alien Crew 👽</h2>
-              <p class="yfa-orbit-copy">Sign up to stay in the loop with updates, new content, and everything Your Fav Alien. 🛸✨</p>
+              <p class="yfa-orbit-copy">Sign up to stay in the loop with updates, new content, and everything YourFavAlien. 🛸✨</p>
               <button class="yfa-orbit-button" type="button" data-yfa-orbit-next>Stay up to date</button>
               <button class="yfa-orbit-skip" type="button" data-yfa-orbit-close>No, thanks</button>
             </div>
