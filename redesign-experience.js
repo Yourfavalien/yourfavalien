@@ -422,10 +422,12 @@
     installInterlude();
     applyTheme();
     applyHero();
+    // Tells the public status page that the home page's code started properly.
+    // It's set before the gallery list arrives, since that request can be slow
+    // and the status page only waits a few seconds.
+    if (!window.__YFA_PAGE_READY__) window.__YFA_PAGE_READY__ = { path: location.pathname, at: Date.now() };
     try {
       renderGallery(await getJson(CONTENT_URL));
-      // Tells the public status page that the home page loaded properly.
-      if (!window.__YFA_PAGE_READY__) window.__YFA_PAGE_READY__ = { path: location.pathname, at: Date.now() };
     } catch (error) { renderGalleryError(error); }
   }
 
