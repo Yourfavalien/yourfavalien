@@ -24,5 +24,7 @@
   document.body.append(footer);
   const trim=()=>header.querySelectorAll('a').forEach(a=>{if(!a.hasAttribute('data-route'))a.remove();});
   new MutationObserver(trim).observe(header,{childList:true,subtree:true});
+  // Tells the public status page that this page's shared header and footer started.
+  if (!window.__YFA_PAGE_READY__) window.__YFA_PAGE_READY__ = { path: location.pathname, at: Date.now() };
 
 })();
