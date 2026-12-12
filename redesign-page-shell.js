@@ -6,7 +6,7 @@
   const preview = new URLSearchParams(location.search).get('yfa-redesign') === 'preview';
   const routes = preview
     ? { home: '/redesign-preview.html', gallery: '/redesign-gallery.html', socials: '/socials?yfa-redesign=preview', contact: '/contact?yfa-redesign=preview', privacy: '/privacy.html?yfa-redesign=preview', help: '/help.html' }
-    : { home: '/', gallery: '/redesign-gallery.html', socials: '/socials', contact: '/contact', privacy: '/privacy.html', help: '/help.html' };
+    : { home: '/', gallery: '/redesign-gallery.html', socials: '/socials', contact: '/contact', privacy: '/privacy.html', help: '/help' };
 
   document.querySelector('body > nav')?.remove();
 

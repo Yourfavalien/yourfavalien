@@ -12,7 +12,7 @@
       snapchat: { enabled: true, label: 'Snapchat', url: 'https://www.snapchat.com/add/yourfavvalien' },
       facebook: { enabled: true, label: 'Facebook', url: 'https://www.facebook.com/share/18BmPVjQhd/?mibextid=wwXIfr' },
       youtube: { enabled: true, label: 'YouTube', url: 'https://www.youtube.com/@Yourrfavalien' },
-      mediaKit: { enabled: true, label: 'Media Kit', url: 'https://www.yourfavalien.site/' },
+      mediaKit: { enabled: true, label: 'Business Partnership', url: 'https://www.yourfavalien.site/' },
       subscribe: { enabled: true }
     }
   };
@@ -43,7 +43,7 @@
       const link = document.querySelector('[data-yfa-social-link="' + key + '"]');
       if (link && value.url) link.href = value.url;
       const label = document.querySelector('[data-yfa-social-label="' + key + '"]');
-      if (label && value.label) label.textContent = value.label;
+      if (label && value.label) label.textContent = (key === 'mediaKit' && /^\s*media\s*kit\s*$/i.test(value.label)) ? 'Business Partnership' : value.label;
     });
 
     const customTarget = document.getElementById('yfa-custom-socials');

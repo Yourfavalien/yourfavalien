@@ -47,8 +47,19 @@
     return responsive[key] || responsive.desktop || { x: 50, y: 50, zoom: 1 };
   }
 
-  function mediaNode(item, priority = false) {
-    const alt = item.alt || 'YourFavAlien editorial photograph';
+  // Cloudflare resizes each photo on the fly (free on this plan, turned on for yourfavalien.com),
+  // so phones get a small WebP or AVIF instead of the multi-megabyte original. Nothing to resize by hand.
+  const RESIZE_WIDTHS = [480, 800, 1200, 1800];
+  function resizedSources(url) {
+    if (isLocalPreview || !/(^|\.)yourfavalien\.com$/.test(location.hostname)) return null;
+    if (!/^https:\/\/[^/]+\/assets\/.+\.(jpe?g|png|webp)(\?|$)/i.test(String(url || ''))) return null;
+    const at = width => `https://${location.hostname}/cdn-cgi/image/width=${width},quality=80,format=auto,fit=scale-down/${url}`;
+    return { src: at(1200), srcset: RESIZE_WIDTHS.map(width => `${at(width)} ${width}w`).join(', ') };
+  }
+
+  function mediaNode(item, priority = false, position = 0) {
+    const kind = isVideo(item) ? 'video' : 'photograph';
+    const alt = item.alt || `YourFavAlien editorial ${kind}${position ? ` ${position}` : ''}`;
     if (isVideo(item)) {
       const video = document.createElement('video');
       const makeFallback = () => {
@@ -76,7 +87,16 @@
       return video;
     }
     const image = document.createElement('img');
-    image.src = item.url;
+    const sized = resizedSources(item.url);
+    if (sized) {
+      image.src = sized.src;
+      image.srcset = sized.srcset;
+      image.sizes = '(max-width: 700px) 100vw, 75vh';
+      // If Cloudflare can't resize a photo, show the original instead of a broken image.
+      image.addEventListener('error', () => { image.removeAttribute('srcset'); image.src = item.url; }, { once: true });
+    } else {
+      image.src = item.url;
+    }
     image.alt = alt;
     image.loading = priority ? 'eager' : 'lazy';
     image.decoding = 'async';
@@ -96,7 +116,7 @@
 
     const frame = document.createElement('div');
     frame.className = 'yfa-editorial-item__frame';
-    const media = mediaNode(item, index < 2);
+    const media = mediaNode(item, index < 2, index + 1);
     const setRatio = () => {
       const width = media.tagName === 'VIDEO' ? media.videoWidth : media.naturalWidth;
       const height = media.tagName === 'VIDEO' ? media.videoHeight : media.naturalHeight;
@@ -402,7 +422,11 @@
     installInterlude();
     applyTheme();
     applyHero();
-    try { renderGallery(await getJson(CONTENT_URL)); } catch (error) { renderGalleryError(error); }
+    try {
+      renderGallery(await getJson(CONTENT_URL));
+      // Tells the public status page that the home page loaded properly.
+      if (!window.__YFA_PAGE_READY__) window.__YFA_PAGE_READY__ = { path: location.pathname, at: Date.now() };
+    } catch (error) { renderGalleryError(error); }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });

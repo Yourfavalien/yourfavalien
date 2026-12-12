@@ -10,8 +10,8 @@
 .support-logo[src*="06_YFA_Chrome_Monogram_Clean.png"]{filter:brightness(.32) contrast(1.2) drop-shadow(0 0 .6px rgba(0,0,0,.95))}
 
 /* ===== Black chrome pass (2026-12-10): one look with the main site ===== */
-@font-face{font-family:YFAInter;src:url('/assets/inter-light.ttf') format('truetype');font-display:swap;font-weight:300}
-@font-face{font-family:YFABodoni;src:url('/assets/bodoni-moda-regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:YFAInter;src:url('/assets/inter-light.woff2') format('woff2'),url('/assets/inter-light.ttf') format('truetype');font-display:swap;font-weight:300}
+@font-face{font-family:YFABodoni;src:url('/assets/bodoni-moda-regular.woff2') format('woff2'),url('/assets/bodoni-moda-regular.ttf') format('truetype');font-display:swap}
 :root{--ink:#f1efed!important;--muted:rgba(241,239,237,.62)!important;--blue:#ecebef!important;--line:rgba(255,255,255,.12)!important;--soft:#0a0a0b!important;--heroLabel:rgba(255,255,255,.72)!important;--heroTitle:#fff!important;--heroCopy:rgba(255,255,255,.78)!important;--heroLinks:rgba(255,255,255,.78)!important;--hc-chrome:linear-gradient(176deg,#fff 0%,#e6e6ea 26%,#8e8e96 47%,#f6f6f8 59%,#aeaeb6 78%,#ececf0 100%);--hc-serif:YFABodoni,'Bodoni Moda',Didot,serif;--hc-sans:YFAInter,'Helvetica Neue',Arial,sans-serif;color-scheme:dark}
 html,body{background:#000!important}
 body,body p,body li,body a,body input,body select,body textarea,body button,body small,body b,body em,body label,body span{font-family:var(--hc-sans)!important}

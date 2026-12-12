@@ -4,8 +4,8 @@
    Mothership colour settings still load; on socials and privacy they now
    tint accents and the glow instead of painting whole backgrounds. */
 
-@font-face{font-family:YFAInter;src:url('/assets/inter-light.ttf') format('truetype');font-display:swap;font-weight:300}
-@font-face{font-family:YFABodoni;src:url('/assets/bodoni-moda-regular.ttf') format('truetype');font-display:swap;font-weight:400}
+@font-face{font-family:YFAInter;src:url('/assets/inter-light.woff2') format('woff2'),url('/assets/inter-light.ttf') format('truetype');font-display:swap;font-weight:300}
+@font-face{font-family:YFABodoni;src:url('/assets/bodoni-moda-regular.woff2') format('woff2'),url('/assets/bodoni-moda-regular.ttf') format('truetype');font-display:swap;font-weight:400}
 
 :root{
   --yfa-ink:#f1efed;
@@ -40,6 +40,14 @@ html[data-yfa-redesign-shell] body .yfa-header::before{
   background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.82) 48%,rgba(0,0,0,0) 100%);
 }
 
+/* Home: same soft fade under the header, so Socials and Contact read over light photos. */
+html[data-yfa-redesign="home"] body .yfa-header{mix-blend-mode:normal}
+html[data-yfa-redesign="home"] body .yfa-header::before{
+  content:"";position:absolute;z-index:-1;inset:0 0 -28px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.38) 55%,rgba(0,0,0,0) 100%);
+}
+html[data-yfa-redesign="home"] body .yfa-nav>a:not(.yfa-brand){text-shadow:0 1px 10px rgba(0,0,0,.65)}
+
 /* ---------- Footer (shared) ---------- */
 html body .yfa-footer{
   padding:16px clamp(18px,3.5vw,54px)!important;
@@ -63,7 +71,7 @@ html body .yfa-footer__copyright{font-size:9px!important;letter-spacing:.18em!im
    and leaves room for the Xilo button on the right. */
 html[data-yfa-redesign="home"] body .yfa-footer{
   border-top:0!important;
-  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.78))!important;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.9) 60%)!important;
   padding:28px 150px 14px clamp(18px,3.5vw,54px)!important;
 }
 html[data-yfa-redesign="home"] .yfa-home-gallery .yfa-editorial-item img,
@@ -96,19 +104,23 @@ html[data-yfa-redesign="home"] .yfa-editorial-item__label{
   background:var(--yfa-chrome);transform-origin:left;transform:scaleX(0);
 }
 
-/* Phones: the gallery stacks top to bottom so every photo shows whole. */
+/* Phones: the gallery scrolls sideways like the desktop rail.
+   Each photo fills the screen height but never gets wider than the screen,
+   so every photo shows whole, and a swipe settles on the next one. */
 @media(max-width:700px){
   html[data-yfa-redesign="home"] .yfa-home-gallery{
-    display:block;overflow-x:hidden;overflow-y:auto;touch-action:pan-y pinch-zoom;
-    padding:84px 0 40px;-webkit-overflow-scrolling:touch;
+    display:flex;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pinch-zoom;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
   }
   html[data-yfa-redesign="home"] .yfa-home-gallery .yfa-editorial-item:nth-child(n){
-    flex:none;width:100%!important;height:auto!important;aspect-ratio:var(--media-ratio,.8);
-    margin:0 0 6px!important;
+    flex:0 0 min(100vw,calc(100svh * var(--media-ratio,1)))!important;
+    width:min(100vw,calc(100svh * var(--media-ratio,1)))!important;
+    height:100svh!important;margin:0!important;scroll-snap-align:center;scroll-snap-stop:always;
   }
+  html[data-yfa-redesign="home"] .yfa-home-gallery>.yfa-footer{scroll-snap-align:start}
   html[data-yfa-redesign="home"] .yfa-home-gallery .yfa-managed-block{aspect-ratio:auto;min-width:0!important;min-height:50svh}
   html[data-yfa-redesign="home"] body .yfa-footer{padding:18px 22px!important;background:rgba(0,0,0,.94)!important}
-  .yfa-cue{display:none}
+  .yfa-cue{bottom:96px}
 }
 
 /* ---------- Shared type helpers ---------- */
