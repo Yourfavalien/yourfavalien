@@ -133,7 +133,7 @@
 
     const legal = document.createElement('div');
     legal.className = 'yfa-menu-legal';
-    legal.innerHTML = '© 2026 YourFavAlien · <a href="privacy.html">Privacy</a> · <button type="button" data-yfa-privacy-open>Privacy Choices</button> · <a href="help.html">Help</a>';
+    legal.innerHTML = '© 2026 YourFavAlien · <a href="privacy.html">Privacy</a> · <button type="button" data-yfa-privacy-open>Privacy Choices</button> · <a href="/help">Help</a>';
     nav.appendChild(legal);
     const privacyLink = legal.querySelector('a');
     function keepPrivacyInFooter() {
