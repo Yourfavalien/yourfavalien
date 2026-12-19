@@ -1,0 +1,42 @@
+/* YourFavAlien flash intro: hard strobe cuts, glitch stutters, logo slam. */
+.yfa-flash-intro{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
+.yfa-flash-intro::backdrop{background:transparent}
+.yfa-flash-intro [hidden]{display:none!important}
+#fxCurtain{position:absolute;inset:0;background:#000;overflow:hidden;touch-action:none;isolation:isolate}
+#fxCurtain .fx-layer{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;max-width:none}
+#fxCurtain .fx-ghost{mix-blend-mode:screen;opacity:.85;pointer-events:none}
+#fxCurtain .fx-ghost--a{filter:sepia(1) saturate(9) hue-rotate(-55deg) brightness(.9)}
+#fxCurtain .fx-ghost--b{filter:sepia(1) saturate(9) hue-rotate(150deg) brightness(.9)}
+#fxPhoto{filter:contrast(1.18) saturate(1.1)}
+.fx-wordbox{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.fx-word{height:min(90dvh,67vw);width:var(--wide);background:#fff;-webkit-mask:var(--shape) center/100% 100% no-repeat;mask:var(--shape) center/100% 100% no-repeat}
+.fx-word--a{background:#ff2bd6;mix-blend-mode:screen}
+.fx-word--b{background:#00f0ff;mix-blend-mode:screen}
+@media(max-width:700px){.fx-word{width:var(--narrow)}}
+#fxChrome{position:absolute;display:block;visibility:hidden;max-width:none;object-fit:contain;pointer-events:none;z-index:3}
+
+/* Ghost layers stay hidden unless a glitch frame asks for them */
+#fxCurtain .fx-ghost,#fxCurtain .fx-word--a,#fxCurtain .fx-word--b{visibility:hidden}
+
+/* rgb: colour channels pulled apart */
+#fxCurtain[data-fx="rgb"] .fx-ghost,#fxCurtain[data-fx="rgb"] .fx-word--a,#fxCurtain[data-fx="rgb"] .fx-word--b{visibility:visible}
+#fxCurtain[data-fx="rgb"] .fx-ghost--a,#fxCurtain[data-fx="rgb"] .fx-word--a{transform:translate(-2.4vw,.6vh)}
+#fxCurtain[data-fx="rgb"] .fx-ghost--b,#fxCurtain[data-fx="rgb"] .fx-word--b{transform:translate(2.4vw,-.6vh)}
+
+/* slice: horizontal bands torn sideways */
+#fxCurtain[data-fx="slice"] #fxPhoto,#fxCurtain[data-fx="slice"] .fx-word:not(.fx-word--a):not(.fx-word--b){clip-path:polygon(0 0,100% 0,100% 22%,0 22%,0 41%,100% 41%,100% 63%,0 63%,0 78%,100% 78%,100% 100%,0 100%)}
+#fxCurtain[data-fx="slice"] .fx-ghost--a,#fxCurtain[data-fx="slice"] .fx-word--a{visibility:visible;mix-blend-mode:normal;filter:none;background-color:#fff;clip-path:polygon(0 22%,100% 22%,100% 41%,0 41%);transform:translateX(7vw)}
+#fxCurtain[data-fx="slice"] .fx-ghost--b,#fxCurtain[data-fx="slice"] .fx-word--b{visibility:visible;mix-blend-mode:normal;filter:none;background-color:#fff;clip-path:polygon(0 63%,100% 63%,100% 78%,0 78%);transform:translateX(-9vw)}
+#fxCurtain[data-fx="slice"] img.fx-ghost{background:none}
+
+/* shake: the whole frame jumps */
+#fxCurtain[data-fx="shake"] #fxPhoto,#fxCurtain[data-fx="shake"] .fx-wordbox{animation:fx-shake 60ms steps(2) infinite}
+@keyframes fx-shake{0%{transform:translate(-3vw,1.5vh) scale(1.06)}50%{transform:translate(2.5vw,-1vh) scale(1.03)}100%{transform:translate(-1vw,2vh) scale(1.08)}}
+
+/* invert: black word on white */
+#fxCurtain[data-fx="invert"]{background:#fff}
+#fxCurtain[data-fx="invert"] .fx-word:not(.fx-word--a):not(.fx-word--b){background:#000}
+
+body.is-yfa-flash-playing{overflow:hidden}
+.is-yfa-flash-playing .yfa-header .yfa-brand img{visibility:hidden}
+.is-yfa-flash-playing .yfa-header .yfa-nav__left,.is-yfa-flash-playing .yfa-header .yfa-nav__right{opacity:var(--yfa-flash-reveal,0)}
