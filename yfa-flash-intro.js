@@ -1,100 +1,96 @@
 /* YourFavAlien flash intro.
-   Hard strobe cuts between photos, glitch and stutter frames on the words,
+   Black and white only: YOUR / FAVORITE / ALIEN and the logo flash across rapid-fire screens
+   (about two display frames each), with doubled, torn and jumping glitch screens,
    then the chrome logo slams in and docks in the header.
-   Photos: the first visible photos of the Mothership Gallery (falls back to site photos).
    Skipped for reduced motion (system setting or the site's Accessibility switch). Tap, swipe or Esc skips. */
 (() => {
   'use strict';
   const dialog = document.querySelector('.yfa-flash-intro');
   if (!dialog) return;
   const curtain = dialog.querySelector('#fxCurtain');
-  const photo = dialog.querySelector('#fxPhoto');
-  const ghostA = dialog.querySelector('.fx-ghost--a');
-  const ghostB = dialog.querySelector('.fx-ghost--b');
-  const wordBoxes = Array.from(dialog.querySelectorAll('.fx-wordbox'));
-  const words = Array.from(dialog.querySelectorAll('.fx-word'));
   const chrome = dialog.querySelector('#fxChrome');
   const dock = document.querySelector('.yfa-header .yfa-brand img');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const reducedBySite = () => { try { return localStorage.getItem('yfa-access-reduce') === '1'; } catch { return false; } };
+  const LOGO_SRC = chrome.getAttribute('src');
 
-  const MOTHERSHIP = 'https://yourfavalien-mothership.aydenmtz54.workers.dev/assets/';
-  const FALLBACK_PHOTOS = ['/assets/about-1.webp', '/assets/contact-1.optimized.webp', '/assets/dont-look-away-campaign-2400.jpg', '/assets/welcome-orbit-1200.jpg'];
-  const WORDS = { your: { wide: 40, phone: 72 }, favorite: { wide: 92, phone: 98 }, alien: { wide: 58, phone: 84 } };
+  // Screen helpers. x and y place an item's centre (% of the screen); w is vw, h is vh.
+  const W = (w, x, y, width, height) => ({ t: 'word', w, x, y, width, height });
+  const L = (x, y, width) => ({ t: 'logo', x, y, width });
+  const grid = (w, cols, rows, fill = .86) => {
+    const items = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      items.push(W(w, (c + .5) * 100 / cols, (r + .5) * 100 / rows, 100 / cols * fill, 100 / rows * fill));
+    }
+    return items;
+  };
+  const stack = () => [W('your', 50, 18, 46, 26), W('favorite', 50, 50, 94, 30), W('alien', 50, 82, 64, 26)];
 
-  // One row per frame: how long it stays up (ms), what it shows, and the glitch on it.
-  // Big white frames are kept to three in the whole run.
+  // d: how long the screen stays up (ms). 34 ms is about two frames on a 60 Hz screen.
   const FRAMES = [
-    { d: 70,  k: 'white' },
-    { d: 110, k: 'photo', i: 0 },
-    { d: 60,  k: 'photo', i: 0, fx: 'rgb' },
-    { d: 90,  k: 'word',  w: 'your' },
-    { d: 50,  k: 'word',  w: 'your', fx: 'slice' },
-    { d: 100, k: 'photo', i: 1, fx: 'shake' },
-    { d: 45,  k: 'black' },
-    { d: 110, k: 'word',  w: 'favorite', fx: 'rgb' },
-    { d: 60,  k: 'photo', i: 1, fx: 'slice' },
-    { d: 60,  k: 'word',  w: 'favorite', fx: 'invert' },
-    { d: 100, k: 'photo', i: 2 },
-    { d: 45,  k: 'photo', i: 3, fx: 'rgb' },
-    { d: 45,  k: 'photo', i: 2, fx: 'slice' },
-    { d: 110, k: 'word',  w: 'alien', fx: 'rgb' },
-    { d: 45,  k: 'word',  w: 'alien', fx: 'slice' },
-    { d: 45,  k: 'word',  w: 'alien', fx: 'shake' },
-    { d: 60,  k: 'black' }
+    { d: 34, white: true, items: [] },
+    { d: 34, items: [W('your', 50, 50, 70, 62)] },
+    { d: 34, white: true, items: [W('your', 50, 50, 70, 62)] },
+    { d: 34, items: grid('your', 3, 4) },
+    { d: 34, items: [W('favorite', 50, 50, 98, 44)], fx: 'slice' },
+    { d: 34, white: true, items: [W('favorite', 50, 28, 96, 34), W('alien', 50, 74, 70, 34)] },
+    { d: 34, items: [W('alien', 38, 50, 150, 90)] },
+    { d: 34, items: [L(50, 50, 84)], fx: 'double' },
+    { d: 34, white: true, items: grid('alien', 2, 5) },
+    { d: 34, items: [W('your', 22, 18, 36, 20), W('favorite', 50, 50, 70, 24), W('alien', 78, 82, 40, 20)] },
+    { d: 34, items: [W('favorite', 50, 50, 98, 50)], fx: 'double' },
+    { d: 34, white: true, items: [L(50, 22, 80), L(50, 50, 80), L(50, 78, 80)] },
+    { d: 34, items: [W('alien', 50, 50, 76, 64)], fx: 'shake' },
+    { d: 34, white: true, items: [] },
+    { d: 34, items: stack(), fx: 'slice' },
+    { d: 34, items: grid('alien', 4, 6) },
+    { d: 34, white: true, items: [W('favorite', 60, 50, 170, 80)] },
+    { d: 34, items: [L(50, 50, 96)], fx: 'shake' },
+    { d: 34, items: [W('alien', 50, 50, 80, 70)], fx: 'double' },
+    { d: 34, white: true, items: [W('your', 50, 50, 70, 62)] },
+    { d: 34, items: [W('favorite', 50, 50, 98, 44)], fx: 'slice' },
+    { d: 34, white: true, items: stack() },
+    { d: 34, items: [W('alien', 50, 50, 90, 76)] },
+    { d: 34, items: [] }
   ];
+  // The ending is unchanged: the logo slams in, holds, then docks as the curtain lifts.
   const SLAM_MS = 150, IMPACT_MS = 45, HOLD_MS = 240, FLIGHT_MS = 420, SWIPE_MS = 280;
 
-  let photos = FALLBACK_PHOTOS.slice();
+  function itemNode(item) {
+    if (item.t === 'logo') {
+      const img = document.createElement('img');
+      img.className = 'fx-item is-logo';
+      img.alt = '';
+      img.src = LOGO_SRC;
+      Object.assign(img.style, { left: item.x + '%', top: item.y + '%', width: item.width + 'vw' });
+      return img;
+    }
+    const div = document.createElement('div');
+    div.className = 'fx-item is-word';
+    div.style.setProperty('--shape', `url("/assets/yfa-intro-${item.w}.svg")`);
+    Object.assign(div.style, { left: item.x + '%', top: item.y + '%', width: item.width + 'vw', height: item.height + 'vh' });
+    return div;
+  }
+  const screens = FRAMES.map(frame => {
+    const screen = document.createElement('div');
+    screen.className = 'fx-screen' + (frame.white ? ' is-white' : '');
+    screen.hidden = true;
+    if (frame.fx) screen.dataset.fx = frame.fx;
+    ['is-ghost is-ghost-a', 'is-ghost is-ghost-b', 'is-main'].forEach(kind => {
+      if (kind !== 'is-main' && !frame.fx) return;
+      const layer = document.createElement('div');
+      layer.className = 'fx-layer ' + kind;
+      frame.items.forEach(item => layer.append(itemNode(item)));
+      screen.append(layer);
+    });
+    curtain.append(screen);
+    return screen;
+  });
+
   let mode = '', frame = -1, frameStart = 0, logoStart = null, raf = 0, skipAt = null;
 
-  const resized = url => /^https:\/\/[^/]+\/assets\/.+\.(jpe?g|png|webp)(\?|$)/i.test(url) && /(^|\.)yourfavalien\.com$/.test(location.hostname)
-    ? `https://${location.hostname}/cdn-cgi/image/width=${innerWidth < 700 ? 720 : 1280},quality=75,format=auto,fit=scale-down/${url}`
-    : url;
-  const preload = src => new Promise(resolve => { const img = new Image(); img.decoding = 'async'; img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => resolve(src)); img.onerror = () => resolve(null); img.src = src; });
-  const withTimeout = (promise, ms, fallback) => Promise.race([promise, new Promise(resolve => setTimeout(() => resolve(fallback), ms))]);
-
-  async function galleryPhotos() {
-    const response = await fetch(`${MOTHERSHIP}system/site-content.json?v=${Math.floor(Date.now() / 60000)}`);
-    if (!response.ok) throw new Error('no content');
-    const content = await response.json();
-    const gallery = (content.pages || []).find(page => String(page.slug).toLowerCase() === 'gallery');
-    const items = (gallery && Array.isArray(gallery.images) ? gallery.images : [])
-      .filter(item => item && item.url && item.visible !== false && !/\.(mp4|webm|mov)(\?|$)/i.test(String(item.path || item.url)));
-    if (gallery && gallery.orderMode !== 'manual') {
-      const time = item => { const t = Date.parse(item.uploadedAt || item.createdAt || ''); if (Number.isFinite(t)) return t; const m = String(item.path || item.url).match(/\/(\d{10,})-/); return m ? Number(m[1]) : 0; };
-      items.sort((a, b) => time(b) - time(a));
-    }
-    return items.slice(0, 4).map(item => resized(item.url));
-  }
-
-  async function loadPhotos() {
-    const picked = await withTimeout(galleryPhotos().catch(() => []), 400, []);
-    const wanted = FALLBACK_PHOTOS.map((fallback, index) => picked[index] || fallback);
-    // Each photo swaps in the moment it is ready; until then its site fallback stands in.
-    await Promise.all(wanted.map((src, index) => preload(src).then(ok => { if (ok) photos[index] = ok; })));
-  }
-
-  function setPhoto(src) {
-    if (photo.getAttribute('src') !== src) { photo.src = src; ghostA.src = src; ghostB.src = src; }
-  }
-  function setWord(name) {
-    const cue = WORDS[name];
-    words.forEach(el => {
-      el.style.setProperty('--shape', `url("/assets/yfa-intro-${name}.svg")`);
-      el.style.setProperty('--wide', cue.wide + 'vw');
-      el.style.setProperty('--narrow', cue.phone + 'vw');
-    });
-  }
-
-  function showFrame(cue) {
-    curtain.dataset.fx = cue.fx || '';
-    curtain.style.background = cue.k === 'white' ? '#fff' : '';
-    const isPhoto = cue.k === 'photo';
-    photo.hidden = ghostA.hidden = ghostB.hidden = !isPhoto;
-    wordBoxes.forEach(box => { box.hidden = cue.k !== 'word'; });
-    if (isPhoto) setPhoto(photos[cue.i % photos.length]);
-    if (cue.k === 'word') setWord(cue.w);
+  function show(index) {
+    screens.forEach((screen, i) => { screen.hidden = i !== index; });
   }
 
   function placeChrome() {
@@ -113,7 +109,6 @@
     const cy = innerHeight / 2 - place.top - place.height / 2;
     let x = cx, y = cy, scale = big;
     if (age < SLAM_MS) {
-      // Slam: drops in oversized and hits hard, with a short jolt.
       const u = age / SLAM_MS;
       scale = big * (1 + 0.75 * Math.pow(1 - u, 3));
       const jolt = u > .55 ? (1 - u) * 26 : 0;
@@ -138,18 +133,14 @@
 
   function tick(now) {
     if (!mode) return;
-    if (logoStart === null) {
-      if (frame < 0 || now - frameStart >= FRAMES[frame].d) {
-        frame++;
-        frameStart = now;
-        if (frame >= FRAMES.length) {
-          logoStart = now;
-          curtain.dataset.fx = '';
-          photo.hidden = ghostA.hidden = ghostB.hidden = true;
-          wordBoxes.forEach(box => { box.hidden = true; });
-          chrome.style.visibility = 'visible';
-        } else showFrame(FRAMES[frame]);
-      }
+    if (logoStart === null && (frame < 0 || now - frameStart >= FRAMES[frame].d)) {
+      frame++;
+      frameStart = now;
+      if (frame >= FRAMES.length) {
+        logoStart = now;
+        show(-1);
+        chrome.style.visibility = 'visible';
+      } else show(frame);
     }
     if (logoStart !== null && logo(now)) { finish(); return; }
     raf = requestAnimationFrame(tick);
@@ -159,13 +150,12 @@
     if (!mode) return;
     mode = '';
     cancelAnimationFrame(raf);
+    show(-1);
     curtain.removeAttribute('style');
-    curtain.dataset.fx = '';
     chrome.removeAttribute('style');
     document.body.classList.remove('is-yfa-flash-playing');
     document.body.style.removeProperty('--yfa-flash-reveal');
     if (dialog.open) dialog.close();
-    document.dispatchEvent(new CustomEvent('yfa:intro-done'));
   }
 
   function skip() {
@@ -174,21 +164,14 @@
     if (skipAt === null) skipAt = performance.now();
   }
 
-  async function start() {
+  function start() {
     if (mode || !dialog.showModal || motion.matches || reducedBySite() || document.hidden) return;
-    mode = 'loading';
-    document.body.classList.add('is-yfa-flash-playing');
-    curtain.hidden = false;
-    curtain.removeAttribute('style');
-    photo.hidden = ghostA.hidden = ghostB.hidden = true;
-    wordBoxes.forEach(box => { box.hidden = true; });
-    chrome.style.visibility = 'hidden';
-    dialog.showModal();
-    FALLBACK_PHOTOS.forEach(preload);
-    await withTimeout(loadPhotos(), 650, null);
-    if (mode !== 'loading') return;
     mode = 'playing';
     frame = -1; logoStart = null; skipAt = null;
+    document.body.classList.add('is-yfa-flash-playing');
+    curtain.removeAttribute('style');
+    chrome.style.visibility = 'hidden';
+    dialog.showModal();
     raf = requestAnimationFrame(tick);
   }
 

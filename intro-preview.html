@@ -22,7 +22,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"YourFavAlien","alternateName":"Your Fav Alien","url":"https://yourfavalien.com/"}</script>
   <link rel="icon" type="image/png" href="assets/favicon.png?v=20261027-chrome">
   <link rel="stylesheet" href="redesign-experience.css?v=20261212-fixes">
-  <link rel="stylesheet" href="/yfa-flash-intro.css?v=20261219-preview">
+  <link rel="stylesheet" href="/yfa-flash-intro.css?v=20261219-preview2">
   <link rel="preload" as="image" href="/assets/yfa-intro-your.svg">
   <link rel="preload" as="image" href="/assets/yfa-intro-favorite.svg">
   <link rel="preload" as="image" href="/assets/yfa-intro-alien.svg">
@@ -34,19 +34,13 @@
 </head>
 <body>
   <dialog class="yfa-flash-intro" aria-label="YourFavAlien introduction">
-    <div id="fxCurtain" aria-hidden="true">
-      <img id="fxPhoto" class="fx-layer" alt="" hidden>
-      <img class="fx-layer fx-ghost fx-ghost--a" alt="" hidden>
-      <img class="fx-layer fx-ghost fx-ghost--b" alt="" hidden>
-      <div class="fx-wordbox" hidden><div class="fx-word"></div></div>
-      <div class="fx-wordbox fx-wordbox--ghost" hidden><div class="fx-word fx-word--a"></div></div>
-      <div class="fx-wordbox fx-wordbox--ghost" hidden><div class="fx-word fx-word--b"></div></div>
-    </div>
+    <div id="fxCurtain" aria-hidden="true"></div>
     <img id="fxChrome" src="/assets/01_Primary_Chrome_Wordmark_Clean.png" alt="">
   </dialog>
+  <!-- Preview only: the Replay button never ships to the live homepage. -->
   <button type="button" class="yfa-intro-replay" onclick="window.YFAFlashIntro&&YFAFlashIntro.replay()">Replay intro</button>
   <style>.yfa-intro-replay{position:fixed;z-index:95;right:14px;bottom:64px;padding:10px 16px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:300 11px/1 YFAInter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}</style>
-  <script defer src="/yfa-flash-intro.js?v=20261219-preview"></script>
+  <script defer src="/yfa-flash-intro.js?v=20261219-preview2"></script>
   <header class="yfa-header" data-header>
     <nav class="yfa-nav" aria-label="Primary navigation">
       <a class="yfa-nav__left" href="/socials">Socials</a>
