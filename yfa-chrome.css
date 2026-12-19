@@ -325,8 +325,8 @@ html[data-yfa-theme-page="socials"] body .yfa-header.is-scrolled{background:tran
 html[data-yfa-theme-page="socials"] body .yfa-header::before{
   inset:0 0 -44px;
   background:linear-gradient(180deg,
-    color-mix(in srgb,var(--yfa-social-deep) 78%,transparent) 0%,
-    color-mix(in srgb,var(--yfa-social-deep) 42%,transparent) 52%,
+    color-mix(in srgb,var(--sage,#a25970) 94%,transparent) 0%,
+    color-mix(in srgb,var(--sage,#a25970) 72%,transparent) 55%,
     transparent 100%)!important;
 }
 html[data-yfa-theme-page="socials"] body .yfa-nav>a:not(.yfa-brand){text-shadow:0 1px 10px rgba(0,0,0,.55)}
