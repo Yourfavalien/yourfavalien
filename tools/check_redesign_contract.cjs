@@ -30,7 +30,7 @@ expect('Legal footer retains copyright, Privacy, choices, and Help', /© 2026 Yo
 const productionHome = read('index.html');
 for (const integration of ['mothership-maintenance.js', 'privacy-choices.js', 'mothership-config.js', 'mothership-theme.js', 'mothership-images.js', 'xilo-chat.js']) expect(`Production integration preserved: ${integration}`, productionHome.includes(integration));
 expect('Approved experience is the production homepage, not a preview document', /data-yfa-redesign="home"/.test(productionHome) && /<link rel="canonical" href="https:\/\/yourfavalien\.com\/"/.test(productionHome) && !/noindex/.test(productionHome));
-expect('Homepage retains its intro and removes About Moi navigation', (productionHome.includes('yfa-type-intro.js') || (productionHome.includes('data-intro-film') && productionHome.includes('intro-autoplay.js'))) && !/about\.html|About Moi/i.test(productionHome));
+expect('Homepage retains its intro and removes About Moi navigation', (productionHome.includes('yfa-flash-intro.js') || productionHome.includes('yfa-type-intro.js') || (productionHome.includes('data-intro-film') && productionHome.includes('intro-autoplay.js'))) && !/about\.html|About Moi/i.test(productionHome));
 expect('Homepage retains 2026 legal footer and privacy controls', /© 2026 YourFavAlien/.test(productionHome) && /data-yfa-privacy-open/.test(productionHome));
 
 const config = read('mothership-config.js');

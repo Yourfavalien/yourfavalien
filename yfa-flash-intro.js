@@ -184,9 +184,5 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
   motion.addEventListener('change', () => { if (motion.matches) finish(); });
 
-  window.YFAFlashIntro = { replay: () => { finish(); start(); } };
-  // Preview check: ?fx-frame=N holds one screen still so it can be looked at.
-  const hold = new URLSearchParams(location.search).get('fx-frame');
-  if (hold !== null && screens[+hold]) { mode = 'hold'; document.body.classList.add('is-yfa-flash-playing'); dialog.showModal(); show(+hold); return; }
   start();
 })();
